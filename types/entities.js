@@ -13,8 +13,7 @@
  * @property {number} [id]
  * @property {string} name
  * @property {number} phone_num
- * @property {Array<Lesson.id>} lesson_ids
- * @property {number} slots_purchased
+ * @property {Array<{id: Lesson.id, slots_purchased: number}>} slots_purchased_per_lesson
  * @property {number} total_amount
  */
 
