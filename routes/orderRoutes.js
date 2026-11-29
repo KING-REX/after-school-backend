@@ -73,7 +73,7 @@ router
     newOrder.name = orderUpdate.name || order.name;
     newOrder.phone_num = orderUpdate.phone_num || order.phone_num;
     newOrder.slots_purchased_per_lesson = orderUpdate.slots_purchased_per_lesson || order.slots_purchased_per_lesson;
-    newOrder.total_amount = orderUpdate.total_amount || order.total_amount;
+    // newOrder.total_amount = orderUpdate.total_amount || order.total_amount;
     orders[order.id] = newOrder;
     res.status(200).send("Operation successful");
   })
