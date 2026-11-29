@@ -20,7 +20,7 @@ const editLessonSchema = z.object({
   subject: z.string().trim().optional(),
   location: z.string().trim().optional(),
   price: z.coerce.number().positive().optional(),
-  slots_available: z.coerce.number(),
+  slots_available: z.coerce.number().optional(),
   image: z
     .object({
       url: z.url().nullable(),
@@ -28,6 +28,24 @@ const editLessonSchema = z.object({
     })
     .optional(),
 });
+
+const editMultipleLessonsSchema = z.array(
+  z
+    .object({
+      id: z.coerce.number().int().positive(),
+      subject: z.string().trim().optional(),
+      location: z.string().trim().optional(),
+      price: z.coerce.number().positive().optional(),
+      slots_available: z.coerce.number().optional(),
+      image: z
+        .object({
+          url: z.url().nullable(),
+          alt: z.string().trim(),
+        })
+        .optional(),
+    })
+    .optional(),
+);
 
 /** @type {import("../types/entities").Lesson[]} */
 const lessons = require("../data/lessons");
@@ -56,6 +74,36 @@ router
     newLesson.slots_available = lessonParam.slots_available;
     lessons.push(newLesson);
     res.status(201).json(lessons[newLesson.id]);
+  })
+  .put(validateRequestBody(editMultipleLessonsSchema), (req, res) => {
+    console.log("Edit multiple lessons body:");
+    console.log(req.body);
+    /** @type {import("../types/entities").Lesson[]} */
+    const lessonsToBeEdited = req.body;
+    lessonsToBeEdited.forEach((lessonToBeEdited) => {
+      const index = lessons.findIndex((lesson) => lesson.id === lessonToBeEdited.id);
+      if (index === -1) res.status(404).send("Lesson with id:" + index + ", not found");
+      const existingLesson = lessons[index];
+      const lessonEdit = {};
+      lessonEdit.id = existingLesson.id;
+      lessonEdit.subject = lessonToBeEdited.subject || existingLesson.subject;
+      lessonEdit.location = lessonToBeEdited.location || existingLesson.location;
+      lessonEdit.price = lessonToBeEdited.price || existingLesson.price;
+      if (lessonToBeEdited.image) {
+        lessonEdit.image = {
+          url: lessonToBeEdited.image.url || existingLesson.image.url,
+          alt: lessonToBeEdited.image.alt || existingLesson.image.alt,
+        };
+      } else {
+        lessonEdit.image = {
+          url: existingLesson.image.url,
+          alt: existingLesson.image.alt,
+        };
+      }
+      lessonEdit.slots_available = lessonToBeEdited.slots_available || existingLesson.slots_available;
+      lessons[index] = lessonEdit;
+    });
+    res.status(200).send("Operation successful");
   });
 
 router
@@ -84,10 +132,15 @@ router
     newLesson.subject = lessonUpdate.subject || lesson.subject;
     newLesson.location = lessonUpdate.location || lesson.location;
     newLesson.price = lessonUpdate.price || lesson.price;
-    if (lesson.image) {
+    if (lessonUpdate.image) {
       newLesson.image = {
         url: lessonUpdate.image.url || lesson.image.url,
         alt: lessonUpdate.image.alt || lesson.image.alt,
+      };
+    } else {
+      newLesson.image = {
+        url: lesson.image.url,
+        alt: lesson.image.alt,
       };
     }
     newLesson.slots_available = lessonUpdate.slots_available || lesson.slots_available;
