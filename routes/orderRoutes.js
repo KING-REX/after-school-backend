@@ -6,7 +6,7 @@ const createOrderSchema = z.object({
   name: z.string().trim(),
   phone_num: z.coerce.number(),
   // lesson_ids: z.array(z.string().trim()),
-  slots_purchased_per_lesson: z.array({ id: z.coerce.number(), slots_purchased: z.coerce.number().default(1) }),
+  slots_purchased_per_lesson: z.array(z.object({ id: z.coerce.number(), slots_purchased: z.coerce.number().default(1) })),
   // total_amount: z.coerce.number().optional(), // should be derived not passed
 });
 
@@ -15,7 +15,7 @@ const editOrderSchema = z.object({
   name: z.string().trim().optional(),
   phone_num: z.coerce.number().optional(),
   // lesson_ids: z.array(z.string().trim()).optional(),
-  slots_purchased_per_lesson: z.array({ id: z.coerce.number().optional(), slots_purchased: z.coerce.number().optional() }),
+  slots_purchased_per_lesson: z.array(z.object({ id: z.coerce.number().optional(), slots_purchased: z.coerce.number().optional() }).optional()).optional(),
   // total_amount: z.coerce.number().optional(),
 });
 
