@@ -34,6 +34,8 @@ router
     res.status(200).json(orders);
   })
   .post(validateRequestBody(createOrderSchema), (req, res) => {
+    // console.log("Create order body:");
+    // console.log(req.body);
     /** @type {import("../types/entities").Order} */
     const orderParam = req.body;
     /** @type {import("../types/entities").Order} */

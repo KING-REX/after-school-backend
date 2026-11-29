@@ -1,5 +1,7 @@
 function validateRequestBody(schema) {
   return (req, res, next) => {
+    console.log("Request body in validate method:");
+    console.log(req.body);
     if (!schema) throw new Error("Schema is missing!");
 
     if (!req.body) throw new Error("Request body empty!");
