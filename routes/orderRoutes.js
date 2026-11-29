@@ -23,6 +23,11 @@ const editOrderSchema = z.object({
 const orders = require("../data/orders");
 const validateRequestBody = require("../middlewares/validateRequestBody");
 
+const resolveOrderTotalAmount = (order) => {
+  let total_amount = 0;
+  // total_amount += [].map(slots_purchased_per_lesson => slots_purchased_per_lesson.lesson)
+};
+
 router
   .route("/orders")
   .get((req, res) => {
@@ -37,8 +42,7 @@ router
     newOrder.name = orderParam.name;
     newOrder.phone_num = orderParam.phone_num;
     newOrder.slots_purchased_per_lesson = orderParam.slots_purchased_per_lesson;
-    newOrder.lesson_ids = orderParam.lesson_ids;
-    // newOrder.total_amount = orderParam.; // this should be derived not passed
+    // newOrder.total_amount = resolveOrderTotalAmount(orderParam); // this should be derived not passed
     orders.push(newOrder);
     res.status(201).json(orders[newOrder.id]);
   });
@@ -66,14 +70,10 @@ router
     /** @type {import("../types/entities").Order} */
     let newOrder = {};
     newOrder.id = order.id;
-    newOrder.subject = orderUpdate.subject || order.subject;
-    newOrder.location = orderUpdate.location || order.location;
-    newOrder.price = orderUpdate.price || order.price;
-    newOrder.image = {
-      url: orderUpdate.image.url || order.image.url,
-      alt: orderUpdate.image.alt || order.image.alt,
-    };
-    newOrder.slots_available = orderUpdate.slots_available || order.slots_available;
+    newOrder.name = orderUpdate.name || order.name;
+    newOrder.phone_num = orderUpdate.phone_num || order.phone_num;
+    newOrder.slots_purchased_per_lesson = orderUpdate.slots_purchased_per_lesson || order.slots_purchased_per_lesson;
+    newOrder.total_amount = orderUpdate.total_amount || order.total_amount;
     orders[order.id] = newOrder;
     res.status(200).send("Operation successful");
   })
