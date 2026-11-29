@@ -7,7 +7,7 @@ const createOrderSchema = z.object({
   phone_num: z.coerce.number(),
   lesson_ids: z.array(z.string().trim()),
   slots_purchased: z.coerce.number().default(1),
-  total_amount: z.coerce.number().optional(),
+  // total_amount: z.coerce.number().optional(), // should be derived not passed
 });
 
 const editOrderSchema = z.object({
@@ -16,7 +16,7 @@ const editOrderSchema = z.object({
   phone_num: z.coerce.number().optional(),
   lesson_ids: z.array(z.string().trim()).optional(),
   slots_purchased: z.coerce.number().optional(),
-  total_amount: z.coerce.number().optional(),
+  // total_amount: z.coerce.number().optional(),
 });
 
 /** @type {import("../types/entities").Order[]} */
@@ -39,8 +39,8 @@ router
     newOrder.slots_purchased = orderParam.slots_purchased;
     newOrder.lesson_ids = orderParam.lesson_ids;
     newOrder.total_amount = orderParam.total_amount; // this should be derived not passed
-    lessons.push(newOrder);
-    res.status(201).json(lessons[newOrder.id]);
+    orders.push(newOrder);
+    res.status(201).json(orders[newOrder.id]);
   });
 
 router
