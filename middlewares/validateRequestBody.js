@@ -1,7 +1,10 @@
-const validateRequestBody = (schema) => {
+function validateRequestBody(schema) {
   return (req, res, next) => {
-    const result = schema.safeParse(req.body);
+    if (!schema) throw new Error("Schema is missing!");
 
+    if (!req.body) throw new Error("Request body empty!");
+
+    const result = schema.safeParse(req.body);
     if (!result.success) {
       res.status(400).json({
         error: "Invalid arguments!",
@@ -12,6 +15,6 @@ const validateRequestBody = (schema) => {
     req.body = result.data;
     next();
   };
-};
+}
 
 module.exports = validateRequestBody;
