@@ -15,7 +15,7 @@ const item2 = {
   id: 2,
   subject: "Mathematics",
   location: "London",
-  image: { url: "", alt: "Mathematics at London" },
+  image: { url: "/images/mathematics_london.jpg", alt: "Mathematics at London" },
   price: 75,
   slots_available: 15,
 };
@@ -25,7 +25,7 @@ const item3 = {
   id: 3,
   subject: "Mathematics",
   location: "Dubai",
-  image: { url: "", alt: "Mathematics at Dubai" },
+  image: { url: "/images/mathematics_dubai.jpg", alt: "Mathematics at Dubai" },
   price: 50,
   slots_available: 18,
 };
@@ -35,7 +35,7 @@ const item4 = {
   id: 4,
   subject: "Mathematics",
   location: "Mauritius",
-  image: { url: "", alt: "Mathematics at Mauritius" },
+  image: { url: "/images/mathematics_mauritius.jpg", alt: "Mathematics at Mauritius" },
   price: 20,
   slots_available: 30,
 };
@@ -55,7 +55,7 @@ const item6 = {
   id: 6,
   subject: "Computer Science",
   location: "London",
-  image: { url: "", alt: "Computer Science at London" },
+  image: { url: "/images/computer_science_london.jpg", alt: "Computer Science at London" },
   price: 80,
   slots_available: 10,
 };
@@ -65,7 +65,7 @@ const item7 = {
   id: 7,
   subject: "Computer Science",
   location: "Dubai",
-  image: { url: "", alt: "Computer Science at Dubai" },
+  image: { url: "/images/computer_science_dubai.jpg", alt: "Computer Science at Dubai" },
   price: 65,
   slots_available: 16,
 };
@@ -75,7 +75,7 @@ const item8 = {
   id: 8,
   subject: "Computer Science",
   location: "Mauritius",
-  image: { url: "", alt: "Computer Science at Mauritius" },
+  image: { url: "/images/computer_science_mauritius.jpg", alt: "Computer Science at Mauritius" },
   price: 45,
   slots_available: 55,
 };
@@ -105,7 +105,7 @@ const item11 = {
   id: 11,
   subject: "English",
   location: "Dubai",
-  image: { url: "", alt: "English at Dubai" },
+  image: { url: "/images/english_dubai.jpg", alt: "English at Dubai" },
   price: 50,
   slots_available: 13,
 };
@@ -115,7 +115,7 @@ const item12 = {
   id: 12,
   subject: "Chemistry",
   location: "Manchester",
-  image: { url: "", alt: "Chemistry at Manchester" },
+  image: { url: "/images/chemistry_manchester.jpg", alt: "Chemistry at Manchester" },
   price: 50,
   slots_available: 13,
 };
@@ -124,8 +124,8 @@ const item12 = {
 const item13 = {
   id: 13,
   subject: "Chemistry",
-  location: "Manchester",
-  image: { url: "", alt: "Chemistry at Manchester" },
+  location: "London",
+  image: { url: "/images/chemistry_london.jpg", alt: "Chemistry at London" },
   price: 50,
   slots_available: 13,
 };
@@ -134,8 +134,8 @@ const item13 = {
 const item14 = {
   id: 14,
   subject: "Chemistry",
-  location: "Manchester",
-  image: { url: "", alt: "Chemistry at Manchester" },
+  location: "Dubai",
+  image: { url: "/images/chemistry_dubai.jpg", alt: "Chemistry at Dubai" },
   price: 50,
   slots_available: 13,
 };
@@ -144,8 +144,8 @@ const item14 = {
 const item15 = {
   id: 15,
   subject: "Chemistry",
-  location: "Manchester",
-  image: { url: "", alt: "Chemistry at Manchester" },
+  location: "Mauritius",
+  image: { url: "/images/chemistry_mauritius.jpg", alt: "Chemistry at Mauritius" },
   price: 50,
   slots_available: 13,
 };
