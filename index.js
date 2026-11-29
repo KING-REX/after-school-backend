@@ -13,6 +13,8 @@ app.use(
 const morgan = require("morgan");
 app.use(morgan("dev")); //"dev" = shortcut for ":method :url :status :response-time ms - :res[content-length]" with color code indication
 
+app.use(express.json()); // to automatically parse request bodies
+
 const path = require("path");
 const imagesPath = path.resolve(__dirname, "public/images");
 
