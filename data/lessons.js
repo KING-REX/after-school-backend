@@ -5,7 +5,7 @@ const item1 = {
   id: 1,
   subject: "Mathematics",
   location: "Manchester",
-  image: { url: "", alt: "Mathematics at Manchester" },
+  image: { url: "/images/mathematics_manchester.jpg", alt: "Mathematics at Manchester" },
   price: 50,
   slots_available: 13,
 };
@@ -45,7 +45,7 @@ const item5 = {
   id: 5,
   subject: "Computer Science",
   location: "Manchester",
-  image: { url: "", alt: "Computer Science at Manchester" },
+  image: { url: "/images/computer_science_manchester.jpg", alt: "Computer Science at Manchester" },
   price: 60,
   slots_available: 21,
 };
@@ -85,7 +85,7 @@ const item9 = {
   id: 9,
   subject: "English",
   location: "Manchester",
-  image: { url: "", alt: "English at Manchester" },
+  image: { url: "/images/english_manchester.jpg", alt: "English at Manchester" },
   price: 50,
   slots_available: 13,
 };
@@ -95,7 +95,7 @@ const item10 = {
   id: 10,
   subject: "English",
   location: "London",
-  image: { url: "", alt: "English at London" },
+  image: { url: "/images/english_london.jpg", alt: "English at London" },
   price: 50,
   slots_available: 13,
 };
