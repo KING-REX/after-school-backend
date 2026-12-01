@@ -123,15 +123,15 @@ router.route("/lessons/search").get((req, res) => {
 
     const existingTeacher = teachers.find((teacher) => {
       const existsInFirstName = teacher.first_name.toLowerCase().includes(searchQuery.toLowerCase());
-      if (existsInFirstName) console.log("Exists in first name...");
+      // if (existsInFirstName) console.log("Exists in first name...");
       const existsInLastName = teacher.last_name.toLowerCase().includes(searchQuery.toLowerCase());
-      if (existsInLastName) console.log("Exists in last name...");
+      // if (existsInLastName) console.log("Exists in last name...");
       const existsInFullName = (teacher.first_name + " " + teacher.last_name).toLowerCase().includes(searchQuery.toLowerCase());
-      if (existsInFullName) console.log("Exists in full name...");
+      // if (existsInFullName) console.log("Exists in full name...");
       return existsInFirstName || existsInLastName || existsInFullName;
     });
 
-    const existsInTeacher = existingTeacher.id === lesson.teacherId;
+    const existsInTeacher = existingTeacher ? existingTeacher.id === lesson.teacherId : false;
 
     return existsInSubject || existsInTeacher || existsInLocation || existsInPrice || existsInSlotsAvailable;
   });
