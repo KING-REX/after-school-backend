@@ -20,8 +20,9 @@ const imagesPath = path.resolve(__dirname, "public/images");
 
 const lessonRoutes = require("./routes/lessonRoutes");
 const orderRoutes = require("./routes/orderRoutes");
+const teacherRoutes = require("./routes/teacherRoutes");
 
-app.use("/", [lessonRoutes, orderRoutes]);
+app.use("/", [lessonRoutes, orderRoutes, teacherRoutes]);
 app.use("/images", express.static(imagesPath));
 
 app.use((req, res) => {

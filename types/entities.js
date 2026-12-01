@@ -17,4 +17,12 @@
  * @property {number} total_amount
  */
 
+/**
+ * @typedef {Object} Teacher
+ * @property {number} [id]
+ * @property {string} first_name
+ * @property {number} last_name
+ * @property {Array<number>} lesson_ids
+ */
+
 module.exports = {};
