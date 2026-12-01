@@ -40,34 +40,6 @@ const teacher6 = {
   last_name: "Brooks",
 };
 
-/** @type {import("../types/entities").Teacher} */
-const teacher7 = {
-  id: 7,
-  first_name: "Leila",
-  last_name: "Hassan",
-};
-
-/** @type {import("../types/entities").Teacher} */
-const teacher8 = {
-  id: 8,
-  first_name: "Noah",
-  last_name: "Campbell",
-};
-
-/** @type {import("../types/entities").Teacher} */
-const teacher9 = {
-  id: 9,
-  first_name: "Sofia",
-  last_name: "Martinez",
-};
-
-/** @type {import("../types/entities").Teacher} */
-const teacher10 = {
-  id: 10,
-  first_name: "Omar",
-  last_name: "Farouk",
-};
-
 module.exports = [
   teacher1,
   teacher2,
@@ -75,8 +47,4 @@ module.exports = [
   teacher4,
   teacher5,
   teacher6,
-  teacher7,
-  teacher8,
-  teacher9,
-  teacher10,
 ];

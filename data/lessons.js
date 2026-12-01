@@ -30,7 +30,7 @@ const item3 = {
   image: { url: "/images/mathematics_dubai.jpg", alt: "Mathematics at Dubai" },
   price: 50,
   slots_available: 20,
-  teacherId: 2,
+  teacherId: 3,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -41,7 +41,7 @@ const item4 = {
   image: { url: "/images/mathematics_mauritius.jpg", alt: "Mathematics at Mauritius" },
   price: 20,
   slots_available: 24,
-  teacherId: 2,
+  teacherId: 4,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -52,7 +52,7 @@ const item5 = {
   image: { url: "/images/computer_science_manchester.jpg", alt: "Computer Science at Manchester" },
   price: 60,
   slots_available: 16,
-  teacherId: 2,
+  teacherId: 5,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -63,7 +63,7 @@ const item6 = {
   image: { url: "/images/computer_science_london.jpg", alt: "Computer Science at London" },
   price: 80,
   slots_available: 12,
-  teacherId: 3,
+  teacherId: 2,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -96,7 +96,7 @@ const item9 = {
   image: { url: "/images/english_manchester.jpg", alt: "English at Manchester" },
   price: 50,
   slots_available: 11,
-  teacherId: 7,
+  teacherId: 6,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -140,7 +140,7 @@ const item13 = {
   image: { url: "/images/chemistry_london.jpg", alt: "Chemistry at London" },
   price: 50,
   slots_available: 23,
-  teacherId: 7,
+  teacherId: 6,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -151,7 +151,7 @@ const item14 = {
   image: { url: "/images/chemistry_dubai.jpg", alt: "Chemistry at Dubai" },
   price: 50,
   slots_available: 10,
-  teacherId: 9,
+  teacherId: 4,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -162,7 +162,7 @@ const item15 = {
   image: { url: "/images/chemistry_mauritius.jpg", alt: "Chemistry at Mauritius" },
   price: 50,
   slots_available: 21,
-  teacherId: 8,
+  teacherId: 6,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -184,7 +184,7 @@ const item17 = {
   image: { url: "/images/biology_manchester.jpg", alt: "Biology at Manchester" },
   price: 55,
   slots_available: 19,
-  teacherId: 10,
+  teacherId: 3,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -195,7 +195,7 @@ const item18 = {
   image: { url: "/images/biology_london.jpg", alt: "Biology at London" },
   price: 65,
   slots_available: 16,
-  teacherId: 9,
+  teacherId: 4,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -206,7 +206,7 @@ const item19 = {
   image: { url: "/images/biology_dubai.jpg", alt: "Biology at Dubai" },
   price: 60,
   slots_available: 22,
-  teacherId: 10,
+  teacherId: 6,
 };
 
 /** @type {import('../types/entities').Lesson} */
@@ -217,7 +217,7 @@ const item20 = {
   image: { url: "/images/biology_mauritius.jpg", alt: "Biology at Mauritius" },
   price: 45,
   slots_available: 13,
-  teacherId: 9,
+  teacherId: 5,
 };
 
 items.push(
