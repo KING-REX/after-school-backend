@@ -2,6 +2,8 @@ const express = require("express");
 const router = express.Router();
 const { z } = require("zod");
 
+const teachers = require("../data/teachers");
+
 const createLessonSchema = z.object({
   subject: z.string().trim(),
   location: z.string().trim(),
@@ -119,7 +121,19 @@ router.route("/lessons/search").get((req, res) => {
     const existsInPrice = new String(lesson.price).toLowerCase().includes(searchQuery.toLowerCase());
     const existsInSlotsAvailable = new String(lesson.slots_available).toLowerCase().includes(searchQuery.toLowerCase());
 
-    return existsInSubject || existsInLocation || existsInPrice || existsInSlotsAvailable;
+    const existingTeacher = teachers.find((teacher) => {
+      const existsInFirstName = teacher.first_name.toLowerCase().includes(searchQuery.toLowerCase());
+      if (existsInFirstName) console.log("Exists in first name...");
+      const existsInLastName = teacher.last_name.toLowerCase().includes(searchQuery.toLowerCase());
+      if (existsInLastName) console.log("Exists in last name...");
+      const existsInFullName = (teacher.first_name + " " + teacher.last_name).toLowerCase().includes(searchQuery.toLowerCase());
+      if (existsInFullName) console.log("Exists in full name...");
+      return existsInFirstName || existsInLastName || existsInFullName;
+    });
+
+    const existsInTeacher = existingTeacher.id === lesson.teacherId;
+
+    return existsInSubject || existsInTeacher || existsInLocation || existsInPrice || existsInSlotsAvailable;
   });
 
   if (filteredLessons.length === 0) res.status(404).send("Lesson not found!");
