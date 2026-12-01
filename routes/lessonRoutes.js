@@ -106,6 +106,27 @@ router
     res.status(200).send("Operation successful");
   });
 
+router.route("/lessons/search").get((req, res) => {
+  console.log("Query:");
+  console.log(req.query);
+  const searchQuery = req.query.q;
+  console.log("SearchQuery:", searchQuery);
+  if (!searchQuery) res.status(400).send("No search parameters passed.");
+
+  const filteredLessons = lessons.filter((lesson) => {
+    const existsInSubject = lesson.subject.toLowerCase().includes(searchQuery.toLowerCase());
+    const existsInLocation = lesson.location.toLowerCase().includes(searchQuery.toLowerCase());
+    const existsInPrice = new String(lesson.price).toLowerCase().includes(searchQuery.toLowerCase());
+    const existsInSlotsAvailable = new String(lesson.slots_available).toLowerCase().includes(searchQuery.toLowerCase());
+
+    return existsInSubject || existsInLocation || existsInPrice || existsInSlotsAvailable;
+  });
+
+  if (filteredLessons.length === 0) res.status(404).send("Lesson not found!");
+
+  res.status(200).json(filteredLessons);
+});
+
 router
   .route("/lessons/:id")
   .get((req, res) => {
