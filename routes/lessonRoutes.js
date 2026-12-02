@@ -15,6 +15,7 @@ const createLessonSchema = z.object({
       alt: z.string().trim(),
     })
     .optional(),
+  teacherId: z.coerce.number().int().positive(),
 });
 
 const editLessonSchema = z.object({
@@ -29,6 +30,7 @@ const editLessonSchema = z.object({
       alt: z.string().trim(),
     })
     .optional(),
+  teacherId: z.coerce.number().int().positive().optional(),
 });
 
 const editMultipleLessonsSchema = z.array(
@@ -45,6 +47,7 @@ const editMultipleLessonsSchema = z.array(
           alt: z.string().trim(),
         })
         .optional(),
+      teacherId: z.coerce.number().int().positive().optional(),
     })
     .optional(),
 );
