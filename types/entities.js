@@ -6,6 +6,7 @@
  * @property {number} price
  * @property {number} slots_available
  * @property {{ url: string, alt: string }} image
+ * @property {number} teacherId
  */
 
 /**
