@@ -90,4 +90,16 @@ router
     res.status(200).send("Operation successful");
   });
 
+router.route("/enrolments/:lessonid").get((req, res) => {
+  const lessonId = req.params.lessonid;
+  let numberOfEnrolments = 0;
+  orders.forEach((order) => {
+    const relatedOrders = order.slots_purchased_per_lesson.filter((slotsPurchased) => slotsPurchased.id === lessonId);
+    relatedOrders.forEach((relatedOrder) => {
+      numberOfEnrolments += relatedOrder.slots_purchased;
+    });
+  });
+  res.status(200).send({ lesson_id: lessonId, enrolment_number: numberOfEnrolments });
+});
+
 module.exports = router;
