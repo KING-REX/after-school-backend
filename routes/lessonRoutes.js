@@ -86,15 +86,18 @@ router
       const index = lessons.findIndex((lesson) => lesson.id === lessonToBeEdited.id);
       if (index === -1) res.status(404).send("Lesson with id:" + index + ", not found");
       const existingLesson = lessons[index];
+      // console.log("Lesson before edit:");
+      // console.log(existingLesson);
       const lessonEdit = {};
       lessonEdit.id = existingLesson.id;
-      lessonEdit.subject = lessonToBeEdited.subject || existingLesson.subject;
-      lessonEdit.location = lessonToBeEdited.location || existingLesson.location;
-      lessonEdit.price = lessonToBeEdited.price || existingLesson.price;
+      lessonEdit.subject = lessonToBeEdited.subject ?? existingLesson.subject;
+      lessonEdit.teacherId = lessonToBeEdited.teacherId ?? existingLesson.teacherId;
+      lessonEdit.location = lessonToBeEdited.location ?? existingLesson.location;
+      lessonEdit.price = lessonToBeEdited.price ?? existingLesson.price;
       if (lessonToBeEdited.image) {
         lessonEdit.image = {
-          url: lessonToBeEdited.image.url || existingLesson.image.url,
-          alt: lessonToBeEdited.image.alt || existingLesson.image.alt,
+          url: lessonToBeEdited.image.url ?? existingLesson.image.url,
+          alt: lessonToBeEdited.image.alt ?? existingLesson.image.alt,
         };
       } else {
         lessonEdit.image = {
@@ -102,7 +105,10 @@ router
           alt: existingLesson.image.alt,
         };
       }
-      lessonEdit.slots_available = lessonToBeEdited.slots_available || existingLesson.slots_available;
+      lessonEdit.slots_available = lessonToBeEdited.slots_available ?? existingLesson.slots_available;
+      // console.log("Lesson to be edited slots available:", lessonToBeEdited.slots_available);
+      // console.log("Lesson after edit:");
+      // console.log(lessonEdit);
       lessons[index] = lessonEdit;
     });
     res.status(200).send("Operation successful");
@@ -164,13 +170,13 @@ router
     /** @type {import("../types/entities").Lesson} */
     let newLesson = {};
     newLesson.id = lesson.id;
-    newLesson.subject = lessonUpdate.subject || lesson.subject;
-    newLesson.location = lessonUpdate.location || lesson.location;
-    newLesson.price = lessonUpdate.price || lesson.price;
+    newLesson.subject = lessonUpdate.subject ?? lesson.subject;
+    newLesson.location = lessonUpdate.location ?? lesson.location;
+    newLesson.price = lessonUpdate.price ?? lesson.price;
     if (lessonUpdate.image) {
       newLesson.image = {
-        url: lessonUpdate.image.url || lesson.image.url,
-        alt: lessonUpdate.image.alt || lesson.image.alt,
+        url: lessonUpdate.image.url ?? lesson.image.url,
+        alt: lessonUpdate.image.alt ?? lesson.image.alt,
       };
     } else {
       newLesson.image = {
@@ -178,7 +184,7 @@ router
         alt: lesson.image.alt,
       };
     }
-    newLesson.slots_available = lessonUpdate.slots_available || lesson.slots_available;
+    newLesson.slots_available = lessonUpdate.slots_available ?? lesson.slots_available;
     lessons[lesson.id] = newLesson;
     res.status(200).send("Operation successful");
   })
