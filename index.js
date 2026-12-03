@@ -12,41 +12,35 @@ app.use(
   }),
 );
 
-const morgan = require("morgan");
-app.use(morgan("dev")); //"dev" = shortcut for ":method :url :status :response-time ms - :res[content-length]" with color code indication
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
-app.use(express.json()); // to automatically parse request bodies
+async function registerServer() {
+  const { connectToMongoDB } = require("./helpers/connection");
+  await connectToMongoDB();
 
-const { MongoClient } = require("mongodb");
-let db;
+  const morgan = require("morgan");
+  app.use(morgan("dev")); //"dev" = shortcut for ":method :url :status :response-time ms - :res[content-length]" with color code indication
 
-const client = new MongoClient(process.env.MONGODB_URI);
+  app.use(express.json()); // to automatically parse request bodies
 
-async function connectToMongoDB() {
-  try {
-    await client.connect();
-    console.log("Successfully connected to MongoDB!");
-    db = client.db("AfterSchoolData");
-  } catch (error) {
-    console.error("Error while connecting to mongodb:", error);
-  }
+  const path = require("path");
+  const imagesPath = path.resolve(__dirname, "public/images");
+
+  const lessonRoutes = require("./routes/lessonRoutes");
+  const orderRoutes = require("./routes/orderRoutes");
+  const teacherRoutes = require("./routes/teacherRoutes");
+
+  app.use("/", [lessonRoutes, orderRoutes, teacherRoutes]);
+  app.use("/images", express.static(imagesPath));
+
+  app.use((req, res) => {
+    res.status(404).send("Page not found!");
+  });
+
+  app.listen(PORT, () => {
+    console.log("Server is listening on port:", PORT);
+  });
 }
-connectToMongoDB();
 
-const path = require("path");
-const imagesPath = path.resolve(__dirname, "public/images");
-
-const lessonRoutes = require("./routes/lessonRoutes");
-const orderRoutes = require("./routes/orderRoutes");
-const teacherRoutes = require("./routes/teacherRoutes");
-
-app.use("/", [lessonRoutes, orderRoutes, teacherRoutes]);
-app.use("/images", express.static(imagesPath));
-
-app.use((req, res) => {
-  res.status(404).send("Page not found!");
-});
-
-app.listen(PORT, () => {
-  console.log("Server is listening on port:", PORT);
-});
+registerServer();
