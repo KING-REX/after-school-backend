@@ -32,7 +32,7 @@ router.route("/teachers/:id").get(async (req, res) => {
     console.log("Collection name in route [" + req.url + "]:", teachersCollection.collectionName);
 
     // const teacher = teachers.find((teacher) => teacher.id === id);
-    const teacher = teachersCollection.findOne({ id });
+    const teacher = await teachersCollection.findOne({ id });
     if (!teacher) {
       res.status(404).send("Teacher not found!");
       return;

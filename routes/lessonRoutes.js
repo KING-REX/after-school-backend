@@ -107,20 +107,28 @@ router
     try {
       const db = getDb();
       const lessonsCollection = db.collection("lessons");
-      const lessons = await lessonsCollection.find().toArray();
+      // const lessons = await lessonsCollection.find().toArray();
       console.log("Collection name in route [" + req.url + "]:", lessonsCollection.collectionName);
 
       console.log("Edit multiple lessons body:");
       console.log(req.body);
       /** @type {import("../types/entities").Lesson[]} */
       const lessonsToBeEdited = req.body;
-      lessonsToBeEdited.forEach((lessonToBeEdited) => {
-        const index = lessons.findIndex((lesson) => lesson.id === lessonToBeEdited.id);
-        if (index === -1) {
+      lessonsToBeEdited.forEach(async (lessonToBeEdited) => {
+        // const index = lessons.findIndex((lesson) => lesson.id === lessonToBeEdited.id);
+        // if (index === -1) {
+        //   res.status(404).send("Lesson with id:" + index + ", not found");
+        //   return;
+        // }
+
+        const existingLesson = await lessonsCollection.findOne({ id: lessonToBeEdited.id });
+        console.log("Existing lesson:");
+        console.log(existingLesson);
+        if (!existingLesson) {
           res.status(404).send("Lesson with id:" + index + ", not found");
           return;
         }
-        const existingLesson = lessons[index];
+        // const existingLesson = lessons[index];
         // console.log("Lesson before edit:");
         // console.log(existingLesson);
         const lessonEdit = {};
@@ -144,7 +152,7 @@ router
         // console.log("Lesson to be edited slots available:", lessonToBeEdited.slots_available);
         // console.log("Lesson after edit:");
         // console.log(lessonEdit);
-        lessons[index] = lessonEdit;
+        const updatedLesson = lessonsCollection.findOneAndUpdate({ id: lessonToBeEdited.id }, { $set: lessonEdit }, { returnDocument: "after" });
       });
       res.status(200).send("Operation successful");
     } catch (error) {

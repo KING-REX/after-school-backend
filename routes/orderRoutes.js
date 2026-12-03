@@ -67,7 +67,7 @@ router
       newOrder.slots_purchased_per_lesson = orderParam.slots_purchased_per_lesson;
       // newOrder.total_amount = resolveOrderTotalAmount(orderParam); // this should be derived not passed
       // orders.push(newOrder);
-      const insertResult = ordersCollection.insertOne(newOrder);
+      const insertResult = await ordersCollection.insertOne(newOrder);
       res.status(201).json({ _id: insertResult.insertedId, ...newOrder });
     } catch (error) {
       console.error("Error getting database name:", error);
@@ -196,7 +196,7 @@ router.route("/enrolments/:lessonid").get(async (req, res) => {
     //   });
     // });
 
-    res.status(200).send({ lesson_id: lessonId, enrolment_number: numberOfEnrolments });
+    res.status(200).json({ lesson_id: lessonId, enrolment_number: numberOfEnrolments });
   } catch (error) {
     console.error("Error getting enrolments for lesson with id: [" + req.params.lessonid + "]:", error);
     res.status(500).send("Internal server error!");
