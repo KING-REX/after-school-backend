@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const { z } = require("zod");
+const { getDb } = require("../helpers/connection");
 
 const createOrderSchema = z.object({
   name: z.string().trim(),
@@ -20,7 +21,7 @@ const editOrderSchema = z.object({
 });
 
 /** @type {import("../types/entities").Order[]} */
-const orders = require("../data/orders");
+// const orders = require("../data/orders");
 const validateRequestBody = require("../middlewares/validateRequestBody");
 
 const resolveOrderTotalAmount = (order) => {
@@ -30,76 +31,176 @@ const resolveOrderTotalAmount = (order) => {
 
 router
   .route("/orders")
-  .get((req, res) => {
-    res.status(200).json(orders);
+  .get(async (req, res) => {
+    try {
+      const db = getDb();
+      const ordersCollection = db.collection("orders");
+      const orders = await ordersCollection.find().toArray();
+      console.log("Collection name in route [" + req.url + "]:", ordersCollection.collectionName);
+
+      res.status(200).json(orders);
+    } catch (error) {
+      console.error("Error getting database name:", error);
+      res.status(500).send("Internal server error!");
+    }
   })
-  .post(validateRequestBody(createOrderSchema), (req, res) => {
-    // console.log("Create order body:");
-    // console.log(req.body);
-    /** @type {import("../types/entities").Order} */
-    const orderParam = req.body;
-    /** @type {import("../types/entities").Order} */
-    const newOrder = {};
-    newOrder.id = orders.length; //length is the index of the next element to be added
-    newOrder.name = orderParam.name;
-    newOrder.phone_num = orderParam.phone_num;
-    newOrder.slots_purchased_per_lesson = orderParam.slots_purchased_per_lesson;
-    // newOrder.total_amount = resolveOrderTotalAmount(orderParam); // this should be derived not passed
-    orders.push(newOrder);
-    res.status(201).json(orders[newOrder.id]);
+  .post(validateRequestBody(createOrderSchema), async (req, res) => {
+    try {
+      const db = getDb();
+      const ordersCollection = db.collection("orders");
+      // const orders = await ordersCollection.find().toArray();
+      console.log("Collection name in route [" + req.url + "]:", ordersCollection.collectionName);
+
+      // console.log("Create order body:");
+      // console.log(req.body);
+      /** @type {import("../types/entities").Order} */
+      const orderParam = req.body;
+
+      /** @type {import("../types/entities").Order} */
+      const newOrder = {};
+
+      const length = await ordersCollection.countDocuments();
+
+      newOrder.id = length; //length is the index of the next element to be added
+      newOrder.name = orderParam.name;
+      newOrder.phone_num = orderParam.phone_num;
+      newOrder.slots_purchased_per_lesson = orderParam.slots_purchased_per_lesson;
+      // newOrder.total_amount = resolveOrderTotalAmount(orderParam); // this should be derived not passed
+      // orders.push(newOrder);
+      const insertResult = ordersCollection.insertOne(newOrder);
+      res.status(201).json({ _id: insertResult.insertedId, ...newOrder });
+    } catch (error) {
+      console.error("Error getting database name:", error);
+      res.status(500).send("Internal server error!");
+    }
   });
 
 router
   .route("/orders/:id")
-  .get((req, res) => {
-    const id = parseInt(req.params.id);
-    if (id !== id) /* NaN is never equal to itself - so basically if(Number.isNaN(id)) */ {
-      res.status(400).send("Invalid id");
+  .get(async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (id !== id) /* NaN is never equal to itself - so basically if(Number.isNaN(id)) */ {
+        res.status(400).send("Invalid id");
+        return;
+      }
+
+      const db = getDb();
+      const ordersCollection = db.collection("orders");
+      console.log("Collection name in route [" + req.url + "]:", ordersCollection.collectionName);
+
+      // const order = orders.find((order) => order.id === id);
+      const order = await ordersCollection.findOne({ id });
+      if (!order) {
+        res.status(404).send("Order not found!");
+        return;
+      }
+      res.status(200).json(order);
+    } catch (error) {
+      console.error("Error getting order:", error);
+      res.status(500).send("Internal server error!");
     }
-    const order = orders.find((order) => order.id === id);
-    if (!order) res.status(404).send("Order not found!");
-    res.status(200).json(order);
   })
-  .put(validateRequestBody(editOrderSchema), (req, res) => {
-    const id = parseInt(req.params.id);
-    if (id !== id) /* NaN is never equal to itself - so basically if(Number.isNaN(id)) */ {
-      res.status(400).send("Invalid id");
+  .put(validateRequestBody(editOrderSchema), async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (id !== id) /* NaN is never equal to itself - so basically if(Number.isNaN(id)) */ {
+        res.status(400).send("Invalid id");
+        return;
+      }
+
+      const db = getDb();
+      const ordersCollection = db.collection("orders");
+      console.log("Collection name in route [" + req.url + "]:", ordersCollection.collectionName);
+
+      // const order = orders.find((order) => order.id === id);
+      const order = await ordersCollection.findOne({ id });
+      if (!order) {
+        res.status(404).send("Order not found!");
+        return;
+      }
+
+      /** @type {import("../types/entities").Order} */
+      const orderUpdate = req.body;
+
+      /** @type {import("../types/entities").Order} */
+      let newOrder = {};
+
+      newOrder.id = order.id;
+      newOrder.name = orderUpdate.name ?? order.name;
+      newOrder.phone_num = orderUpdate.phone_num ?? order.phone_num;
+      newOrder.slots_purchased_per_lesson = orderUpdate.slots_purchased_per_lesson ?? order.slots_purchased_per_lesson;
+      // newOrder.total_amount = orderUpdate.total_amount || order.total_amount;
+      // orders[order.id] = newOrder;
+      const updatedOrder = await ordersCollection.findOneAndUpdate({ id }, { $set: newOrder }, { returnDocument: "after" });
+      res.status(200).send("Operation successful");
+    } catch (error) {
+      console.error("Error updating order:", error);
+      res.status(500).send("Internal server error!");
     }
-    const order = orders.find((order) => order.id === id);
-    if (!order) res.status(404).send("Order not found!");
-    /** @type {import("../types/entities").Order} */
-    const orderUpdate = req.body;
-    /** @type {import("../types/entities").Order} */
-    let newOrder = {};
-    newOrder.id = order.id;
-    newOrder.name = orderUpdate.name ?? order.name;
-    newOrder.phone_num = orderUpdate.phone_num ?? order.phone_num;
-    newOrder.slots_purchased_per_lesson = orderUpdate.slots_purchased_per_lesson ?? order.slots_purchased_per_lesson;
-    // newOrder.total_amount = orderUpdate.total_amount || order.total_amount;
-    orders[order.id] = newOrder;
-    res.status(200).send("Operation successful");
   })
-  .delete((req, res) => {
-    const id = parseInt(req.params.id);
-    if (id !== id) /* NaN is never equal to itself - so basically if(Number.isNaN(id)) */ {
-      res.status(400).send("Invalid id");
+  .delete(async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (id !== id) /* NaN is never equal to itself - so basically if(Number.isNaN(id)) */ {
+        res.status(400).send("Invalid id");
+        return;
+      }
+
+      const db = getDb();
+      const ordersCollection = db.collection("orders");
+      console.log("Collection name in route [" + req.url + "]:", ordersCollection.collectionName);
+
+      // const orderId = orders.findIndex((order) => order.id === id);
+      const order = await ordersCollection.findOne({ id });
+      if (!order) {
+        res.status(404).send("Order not found!");
+        return;
+      }
+      // orders.splice(orderId, 1);
+      const deletedOrder = await ordersCollection.findOneAndDelete({ id });
+      res.status(200).send("Operation successful");
+    } catch (error) {
+      console.error("Error deleting order:", error);
+      res.status(500).send("Internal server error!");
     }
-    const orderId = orders.findIndex((order) => order.id === id);
-    if (orderId === -1) res.status(404).send("Order not found!");
-    orders.splice(orderId, 1);
-    res.status(200).send("Operation successful");
   });
 
-router.route("/enrolments/:lessonid").get((req, res) => {
-  const lessonId = req.params.lessonid;
-  let numberOfEnrolments = 0;
-  orders.forEach((order) => {
-    const relatedOrders = order.slots_purchased_per_lesson.filter((slotsPurchased) => slotsPurchased.id === lessonId);
+router.route("/enrolments/:lessonid").get(async (req, res) => {
+  try {
+    const lessonId = parseInt(req.params.lessonid);
+    if (lessonId !== lessonId) /* NaN is never equal to itself - so basically if(Number.isNaN(id)) */ {
+      res.status(400).send("Invalid id");
+      return;
+    }
+
+    const db = getDb();
+    const ordersCollection = db.collection("orders");
+    // const orders = await ordersCollection.find().toArray();
+    console.log("Collection name in route [" + req.url + "]:", ordersCollection.collectionName);
+
+    let numberOfEnrolments = 0;
+    const relatedOrders = await ordersCollection.find({ "slots_purchased_per_lesson.id": lessonId }).toArray();
     relatedOrders.forEach((relatedOrder) => {
-      numberOfEnrolments += relatedOrder.slots_purchased;
+      // numberOfEnrolments += relatedOrder.slots_purchased_per_lesson.slots_purchased;
+      numberOfEnrolments += relatedOrder.slots_purchased_per_lesson.reduce((previousValue, currentValue) => {
+        if (currentValue.id === lessonId) return previousValue + currentValue.slots_purchased;
+        else return previousValue;
+      }, 0);
     });
-  });
-  res.status(200).send({ lesson_id: lessonId, enrolment_number: numberOfEnrolments });
+
+    // orders.forEach((order) => {
+    //   const relatedOrders = order.slots_purchased_per_lesson.filter((slotsPurchased) => slotsPurchased.id === lessonId);
+    //   relatedOrders.forEach((relatedOrder) => {
+    //     numberOfEnrolments += relatedOrder.slots_purchased;
+    //   });
+    // });
+
+    res.status(200).send({ lesson_id: lessonId, enrolment_number: numberOfEnrolments });
+  } catch (error) {
+    console.error("Error getting enrolments for lesson with id: [" + req.params.lessonid + "]:", error);
+    res.status(500).send("Internal server error!");
+  }
 });
 
 module.exports = router;
