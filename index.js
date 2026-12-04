@@ -32,6 +32,9 @@ async function registerServer() {
   const teacherRoutes = require("./routes/teacherRoutes");
 
   app.use("/", [lessonRoutes, orderRoutes, teacherRoutes]);
+  app.get("/", (req, res) => {
+    res.status(200).send("Server is up and running!");
+  });
   app.use("/images", express.static(imagesPath));
 
   app.use((req, res) => {
