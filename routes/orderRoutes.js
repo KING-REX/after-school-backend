@@ -61,7 +61,7 @@ router
 
       const length = await ordersCollection.countDocuments();
 
-      newOrder.id = length; //length is the index of the next element to be added
+      newOrder.id = length + 1;
       newOrder.name = orderParam.name;
       newOrder.phone_num = orderParam.phone_num;
       newOrder.slots_purchased_per_lesson = orderParam.slots_purchased_per_lesson;

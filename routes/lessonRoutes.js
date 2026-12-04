@@ -11,7 +11,7 @@ const createLessonSchema = z.object({
   slots_available: z.coerce.number(),
   image: z
     .object({
-      url: z.url().nullable(),
+      url: z.string().trim().nullable(),
       alt: z.string().trim(),
     })
     .optional(),
@@ -26,7 +26,7 @@ const editLessonSchema = z.object({
   slots_available: z.coerce.number().optional(),
   image: z
     .object({
-      url: z.url().nullable(),
+      url: z.string().trim().nullable(),
       alt: z.string().trim(),
     })
     .optional(),
@@ -43,7 +43,7 @@ const editMultipleLessonsSchema = z.array(
       slots_available: z.coerce.number().optional(),
       image: z
         .object({
-          url: z.url().nullable(),
+          url: z.string().trim().nullable(),
           alt: z.string().trim(),
         })
         .optional(),
@@ -74,7 +74,7 @@ router
     try {
       const db = getDb();
       const lessonsCollection = db.collection("lessons");
-      const lessons = await lessonsCollection.find().toArray();
+      // const lessons = await lessonsCollection.find().toArray();
       console.log("Collection name in route [" + req.url + "]:", lessonsCollection.collectionName);
 
       /** @type {import("../types/entities").Lesson} */
@@ -83,7 +83,9 @@ router
       /** @type {import("../types/entities").Lesson} */
       const newLesson = {};
 
-      newLesson.id = lessons.length; //length is the index of the next element to be added
+      const length = await lessonsCollection.countDocuments();
+
+      newLesson.id = length + 1;
       newLesson.subject = lessonParam.subject;
       newLesson.location = lessonParam.location;
       newLesson.price = lessonParam.price;
@@ -94,6 +96,7 @@ router
         };
       }
       newLesson.slots_available = lessonParam.slots_available;
+      newLesson.teacherId = lessonParam.teacherId;
       // TODO: This should be an add operation!
       const insertResult = lessonsCollection.insertOne(newLesson);
       // lessons.push(newLesson);
