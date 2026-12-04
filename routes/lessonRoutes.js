@@ -166,35 +166,37 @@ router
 
 router.route("/lessons/search").get(async (req, res) => {
   try {
-    if (!searchQuery) {
+    const rawSearchQuery = req.query.q;
+    console.log("SearchQuery:", rawSearchQuery);
+    if (!rawSearchQuery) {
       res.status(400).send("No search parameters passed.");
       return;
     }
+
+    const searchQuery = rawSearchQuery.toLowerCase();
 
     const db = getDb();
     const lessonsCollection = db.collection("lessons");
     const lessons = await lessonsCollection.find().toArray();
     const teachersCollection = db.collection("teachers");
     const teachers = await teachersCollection.find().toArray();
-    console.log("Collection names in route [" + req.url + "]:", lessons.collectionName, "|", teachersCollection.collectionName);
+    console.log("Collection names in route [" + req.url + "]:", lessonsCollection.collectionName, "|", teachersCollection.collectionName);
 
     console.log("Query:");
     console.log(req.query);
-    const searchQuery = req.query.q;
-    console.log("SearchQuery:", searchQuery);
 
     const filteredLessons = lessons.filter((lesson) => {
-      const existsInSubject = lesson.subject.toLowerCase().includes(searchQuery.toLowerCase());
-      const existsInLocation = lesson.location.toLowerCase().includes(searchQuery.toLowerCase());
-      const existsInPrice = new String(lesson.price).toLowerCase().includes(searchQuery.toLowerCase());
-      const existsInSlotsAvailable = new String(lesson.slots_available).toLowerCase().includes(searchQuery.toLowerCase());
+      const existsInSubject = lesson.subject.toLowerCase().includes(searchQuery);
+      const existsInLocation = lesson.location.toLowerCase().includes(searchQuery);
+      const existsInPrice = new String(lesson.price).toLowerCase().includes(searchQuery);
+      const existsInSlotsAvailable = new String(lesson.slots_available).toLowerCase().includes(searchQuery);
 
       const existingTeacher = teachers.find((teacher) => {
-        const existsInFirstName = teacher.first_name.toLowerCase().includes(searchQuery.toLowerCase());
+        const existsInFirstName = teacher.first_name.toLowerCase().includes(searchQuery);
         // if (existsInFirstName) console.log("Exists in first name...");
-        const existsInLastName = teacher.last_name.toLowerCase().includes(searchQuery.toLowerCase());
+        const existsInLastName = teacher.last_name.toLowerCase().includes(searchQuery);
         // if (existsInLastName) console.log("Exists in last name...");
-        const existsInFullName = (teacher.first_name + " " + teacher.last_name).toLowerCase().includes(searchQuery.toLowerCase());
+        const existsInFullName = (teacher.first_name + " " + teacher.last_name).toLowerCase().includes(searchQuery);
         // if (existsInFullName) console.log("Exists in full name...");
         return existsInFirstName || existsInLastName || existsInFullName;
       });
@@ -204,14 +206,9 @@ router.route("/lessons/search").get(async (req, res) => {
       return existsInSubject || existsInTeacher || existsInLocation || existsInPrice || existsInSlotsAvailable;
     });
 
-    if (filteredLessons.length === 0) {
-      res.status(404).send("Lesson not found!");
-      return;
-    }
-
     res.status(200).json(filteredLessons);
   } catch (error) {
-    console.error("Error getting database name:", error);
+    console.error("Error filtering lessons based on search parameters:", error);
     res.status(500).send("Internal server error!");
   }
 });
